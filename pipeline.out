@@ -1,0 +1,16 @@
+nohup: ignoring input
+[2025-09-12 08:19:48] Starting continuous pipeline from block -1
+[2025-09-12 08:19:48] Endpoint: devnet.sol.streamingfast.io:443
+[2025-09-12 08:19:48] Package: ./solana-substream-v0.1.0.spkg
+[2025-09-12 08:19:48] Module: db_out
+[2025-09-12 08:19:48] Logs: logs/pipeline_20250912_081948.log
+[2025-09-12 08:19:48] Errors: logs/pipeline_errors_20250912_081948.log
+[2025-09-12 08:20:34] Processed 1 records (last block: 407306385)
+[2025-09-12 08:20:37] ERROR: Failed to execute SQL (block 407306385): INSERT INTO tokens_locked_events (pool, total_locked, amount, "user", trx_hash) VALUES ('BZPCKpMGmf4...
+[2025-09-12 08:20:40] ERROR: Failed to execute SQL (block 407306385): INSERT INTO buy_token_instructions (trx_hash, acct_sender, acct_pool_acc, acct_recipient_project_ata...
+[2025-09-12 09:04:07] Processed 2 records (last block: 407313010)
+[2025-09-12 09:04:08] Processed 3 records (last block: 407313010)
+[2025-09-12 09:04:11] ERROR: Failed to execute SQL (block 407313010): INSERT INTO create_prelaunch_instructions (limit_params_g_limit_percent, limit_params_g_limit_period...
+[2025-09-12 09:04:13] ERROR: Failed to execute SQL (block 407313010): INSERT INTO initial_buy_instructions (acct_project_mint, acct_wallet_balance, acct_creator, acct_cre...
+[2025-09-12 09:07:00] Processed 4 records (last block: 407313444)
+[2025-09-12 09:07:03] ERROR: Failed to execute SQL (block 407313444): INSERT INTO sell_token_instructions (trx_hash, acct_raydium_observation_state, acct_sender_project_a...

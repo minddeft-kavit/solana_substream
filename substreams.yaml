@@ -1,0 +1,150 @@
+# specVersion: v0.1.0
+# package:
+#   name: solana_substream
+#   version: v0.1.0
+
+# imports:
+#   solana: https://spkg.io/streamingfast/solana-common-v0.3.0.spkg
+
+# protobuf:
+#   files:
+#     - program.proto
+#     - database.proto
+#   importPaths:
+#     - ./proto
+#   excludePaths:
+#     - sf/substreams/rpc
+#     - sf/substreams/v1
+#     - sf/substreams/index
+#     - sf/substreams/index/v1
+#     - instructions.proto
+#     - transactions.proto
+#     - google
+
+# binaries:
+#   default:
+#     type: wasm/rust-v1+wasm-bindgen-shims
+#     file: ./target/wasm32-unknown-unknown/release/substreams.wasm
+
+# modules:
+#   - name: db_out
+#     kind: map
+#     initialBlock: 0
+#     inputs:
+#       - source: sf.solana.type.v1.Block
+#     output:
+#       type: proto:sf.substreams.sink.database.v1.DatabaseChanges
+
+# network: solana-devnet
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# specVersion: v0.1.0
+# package:
+#   name: solana_substream
+#   version: v0.1.0
+
+# imports:
+#   solana: https://spkg.io/streamingfast/solana-common-v0.3.0.spkg
+#   sql: https://github.com/streamingfast/substreams-sink-sql/releases/download/protodefs-v1.0.1/substreams-sink-sql-protodefs-v1.0.1.spkg
+
+# protobuf:
+#   files:
+#     - program.proto
+#   importPaths:
+#     - ./proto
+
+# binaries:
+#   default:
+#     type: wasm/rust-v1+wasm-bindgen-shims
+#     file: ./target/wasm32-unknown-unknown/release/substreams.wasm
+
+# modules:
+#   - name: db_out
+#     kind: map
+#     initialBlock: 0
+#     inputs:
+#       - source: sf.solana.type.v1.Block
+#     output:
+#       type: proto:sf.substreams.sink.database.v1.DatabaseChanges
+
+# network: solana-devnet
+
+# sink:
+#   module: db_out
+#   type: sf.substreams.sink.sql.v1.Service
+#   config:
+#     schema: ./schema.sql
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+specVersion: v0.1.0
+package:
+  name: solana_substream
+  version: v0.1.0
+
+imports:
+  solana: https://spkg.io/streamingfast/solana-common-v0.3.0.spkg
+  sql: https://github.com/streamingfast/substreams-sink-sql/releases/download/protodefs-v1.0.1/substreams-sink-sql-protodefs-v1.0.1.spkg
+
+protobuf:
+  files:
+    - program.proto
+    - database.proto
+  importPaths:
+    - ./proto
+
+binaries:
+  default:
+    type: wasm/rust-v1+wasm-bindgen-shims
+    file: ./target/wasm32-unknown-unknown/release/substreams.wasm
+
+modules:
+  - name: db_out
+    kind: map
+    initialBlock: 0
+    inputs:
+      - source: sf.solana.type.v1.Block
+    output:
+      type: proto:sf.substreams.sink.database.v1.DatabaseChanges
+
+network: solana-devnet
+
+sink:
+  module: db_out
+  type: sf.substreams.sink.sql.v1.Service
+  config:
+    schema: ./schema.sql
