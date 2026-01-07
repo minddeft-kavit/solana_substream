@@ -26,6 +26,8 @@ pub struct InitialBuyExecutedEvent {
     pub tokens_received: u64,
     #[prost(bool, tag="6")]
     pub is_locked: bool,
+    #[prost(uint64, tag="7")]
+    pub new_price: u64,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]

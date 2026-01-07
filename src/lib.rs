@@ -2277,6 +2277,7 @@ fn db_out(blk: Block) -> Result<DatabaseChanges, substreams::errors::Error> {
                                         stable_amount: event.stable_amount as u64,
                                         tokens_received: event.tokens_received as u64,
                                         is_locked: event.is_locked,
+                                        new_price: event.new_price as u64,
                                     });
                                 }
                             }
@@ -2364,6 +2365,7 @@ fn db_out(blk: Block) -> Result<DatabaseChanges, substreams::errors::Error> {
                                 stable_amount: event.stable_amount as u64,
                                 tokens_received: event.tokens_received as u64,
                                 is_locked: event.is_locked,
+                                new_price: event.new_price as u64,
                             });
                         }
                     }
@@ -2438,7 +2440,8 @@ fn db_out(blk: Block) -> Result<DatabaseChanges, substreams::errors::Error> {
             .set("creator", event.creator)
             .set("stableAmount", event.stable_amount)
             .set("tokensReceived", event.tokens_received)
-            .set("isLocked", event.is_locked);
+            .set("isLocked", event.is_locked)
+            .set("newPrice", event.new_price);
     }
 
     for event in pool_created_event_list {

@@ -869,6 +869,7 @@ CREATE TABLE IF NOT EXISTS initial_buy_executed_events (
     stableAmount BIGINT NOT NULL,
     tokensReceived BIGINT NOT NULL,
     isLocked BOOLEAN NOT NULL,
+    newPrice BIGINT NOT NULL DEFAULT 0,
     createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (trxHash, ordinal)
 );
