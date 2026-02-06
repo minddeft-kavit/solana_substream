@@ -50,8 +50,8 @@ pub struct PoolCreatedEvent {
     pub require_raise_usd: u64,
     #[prost(bool, tag="9")]
     pub has_wallet_limits: bool,
-    #[prost(bool, tag="10")]
-    pub use_raydium: bool,
+    #[prost(string, tag="10")]
+    pub dex_type: ::prost::alloc::string::String,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]

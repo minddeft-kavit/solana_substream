@@ -2235,7 +2235,9 @@ use substreams_database_change::{pb::database::DatabaseChanges, tables::Tables};
 // const PROGRAM_ID: &str = "H4fMREF6NGnuMTn4RMhaD6xmhxq89TNi3TZxgf6fnBjJ";
 // const PROGRAM_ID: &str = "J55RPEwnP7oYEUb2rAyp2YCgDjDHfEpaegueH2BA6M2b";
 // const PROGRAM_ID: &str = "EuWAmQcRtobK7WVu7af2jDemaWNZzYFZCzyJ5RUmaUng";
-const PROGRAM_ID: &str = "H4CcWJwS9EkAfqbMgWXvBppfSnKZHHLF1U5kA8F9Gmk";
+// const PROGRAM_ID: &str = "H4CcWJwS9EkAfqbMgWXvBppfSnKZHHLF1U5kA8F9Gmk";
+// const PROGRAM_ID: &str = "HFYfL3VF449EFKM3kA4BcpDE7Rck2aWiJa7sBHzS5qZf";
+const PROGRAM_ID: &str = "U9p6cDXQeR64bjy9Y99499M4ETYuZDqAX6fUfqq4kvt";
 
 #[substreams::handlers::map]
 fn db_out(blk: Block) -> Result<DatabaseChanges, substreams::errors::Error> {
@@ -2282,25 +2284,29 @@ fn db_out(blk: Block) -> Result<DatabaseChanges, substreams::errors::Error> {
                                 }
                             }
                             idl::idl::program::events::PoolCreated::DISCRIMINATOR => {
-                                if let Ok(event) =
-                                    idl::idl::program::events::PoolCreated::deserialize(
-                                        &mut &slice_u8[8..],
-                                    )
-                                {
-                                    pool_created_event_list.push(PoolCreatedEvent {
-                                        trx_hash: transaction.id(),
-                                        pool: event.pool.to_string(),
-                                        project_mint: event.project_mint.to_string(),
-                                        creator: event.creator.to_string(),
-                                        pair_token: event.pair_token.to_string(),
-                                        start_price: event.start_price as u64,
-                                        end_price: event.end_price as u64,
-                                        require_raise_usd: event.require_raise_usd as u64,
-                                        has_wallet_limits: event.has_wallet_limits,
-                                        use_raydium: event.use_raydium,
-                                    });
+                                    if let Ok(event) =
+                                        idl::idl::program::events::PoolCreated::deserialize(
+                                            &mut &slice_u8[8..],
+                                        )
+                                    {
+                                        let dex_type_str = match event.dex_type {
+                                            idl::idl::program::types::DexType::Raydium => "Raydium".to_string(),
+                                            idl::idl::program::types::DexType::Orca => "Orca".to_string(),
+                                        };
+                                        pool_created_event_list.push(PoolCreatedEvent {
+                                            trx_hash: transaction.id(),
+                                            pool: event.pool.to_string(),
+                                            project_mint: event.project_mint.to_string(),
+                                            creator: event.creator.to_string(),
+                                            pair_token: event.pair_token.to_string(),
+                                            start_price: event.start_price as u64,
+                                            end_price: event.end_price as u64,
+                                            require_raise_usd: event.require_raise_usd as u64,
+                                            has_wallet_limits: event.has_wallet_limits,
+                                            dex_type: dex_type_str,
+                                        });
+                                    }
                                 }
-                            }
                             idl::idl::program::events::TokenBought::DISCRIMINATOR => {
                                 if let Ok(event) =
                                     idl::idl::program::events::TokenBought::deserialize(
@@ -2370,25 +2376,29 @@ fn db_out(blk: Block) -> Result<DatabaseChanges, substreams::errors::Error> {
                         }
                     }
                     if &slice_u8[8..16] == idl::idl::program::events::PoolCreated::DISCRIMINATOR {
-                        if let Ok(event) =
-                            idl::idl::program::events::PoolCreated::deserialize(
-                                &mut &slice_u8[16..],
-                            )
-                        {
-                            pool_created_event_list.push(PoolCreatedEvent {
-                                trx_hash: transaction.id(),
-                                pool: event.pool.to_string(),
-                                project_mint: event.project_mint.to_string(),
-                                creator: event.creator.to_string(),
-                                pair_token: event.pair_token.to_string(),
-                                start_price: event.start_price as u64,
-                                end_price: event.end_price as u64,
-                                require_raise_usd: event.require_raise_usd as u64,
-                                has_wallet_limits: event.has_wallet_limits,
-                                use_raydium: event.use_raydium,
-                            });
+                            if let Ok(event) =
+                                idl::idl::program::events::PoolCreated::deserialize(
+                                    &mut &slice_u8[16..],
+                                )
+                            {
+                                let dex_type_str = match event.dex_type {
+                                    idl::idl::program::types::DexType::Raydium => "Raydium".to_string(),
+                                    idl::idl::program::types::DexType::Orca => "Orca".to_string(),
+                                };
+                                pool_created_event_list.push(PoolCreatedEvent {
+                                    trx_hash: transaction.id(),
+                                    pool: event.pool.to_string(),
+                                    project_mint: event.project_mint.to_string(),
+                                    creator: event.creator.to_string(),
+                                    pair_token: event.pair_token.to_string(),
+                                    start_price: event.start_price as u64,
+                                    end_price: event.end_price as u64,
+                                    require_raise_usd: event.require_raise_usd as u64,
+                                    has_wallet_limits: event.has_wallet_limits,
+                                    dex_type: dex_type_str,
+                                });
+                            }
                         }
-                    }
                     if &slice_u8[8..16] == idl::idl::program::events::TokenBought::DISCRIMINATOR {
                         if let Ok(event) =
                             idl::idl::program::events::TokenBought::deserialize(
@@ -2457,7 +2467,7 @@ fn db_out(blk: Block) -> Result<DatabaseChanges, substreams::errors::Error> {
             .set("endPrice", event.end_price)
             .set("requireRaiseUsd", event.require_raise_usd)
             .set("hasWalletLimits", event.has_wallet_limits)
-            .set("useRaydium", event.use_raydium);
+            .set("dexType", event.dex_type);
     }
 
     for event in token_bought_event_list {

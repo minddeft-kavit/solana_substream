@@ -29,7 +29,7 @@ message PoolCreated_Event {
     uint64 end_price = 7;
     uint64 require_raise_usd = 8;
     bool has_wallet_limits = 9;
-    bool use_raydium = 10;
+    string dex_type = 10;
 }
 
 message TokenBought_Event {
